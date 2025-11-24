@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الحجز</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.25);
+      text-align: right;
+      position: relative;
+    }
+
+    .popup h2 {
+      margin-top: 0;
+      color: #000000;
+    }
+
+    .popup button {
+      background-color: #18af96;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 23px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .popup button:hover {
+      background-color: #0056b3;
+    }
+
+    .popup input, .popup select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- خلفية التعتيم -->
+<div id="overlay" class="overlay">
+  <!-- الرسالة -->
+  <div id="messagePopup" class="popup">
+    <h2>اتصل بنا اليوم</h2>
+    <p>للمواعيد والاستفسارات</p>
+    <p style="text-align: center; font-weight: bold; font-size: 18px; color: #000000;">01030085867</p>
+    <button onclick="showBooking()">حجز الآن</button>
+  </div>
+
+  <!-- نموذج الحجز -->
+  <div id="bookingPopup" class="popup hidden">
+    <h2>احجز موعدك الآن</h2>
+    <form onsubmit="submitForm(event)">
+      <label>الاسم الكامل:</label>
+      <input type="text" required />
+
+      <label>رقم الجوال:</label>
+      <input type="tel" required />
+
+      <label>القسم:</label>
+      <select required>
+        <option value="">اختر القسم</option>
+        <option>قسم الأسنان</option>
+        <option>قسم النفسي </option>
+        <option>قسم الأشعة الشخصية </option>
+        <option>قسم النساء و التوليد</option>
+        <option>قسم الأطفال</option>
+        <option>قسم العظام </option>
+        <option>قسم الباطني</option>
+        <option>قسم العيون</option>
+      </select>
+
+      <label>التاريخ:</label>
+      <input type="date" required />
+
+      <label>الوقت:</label>
+      <input type="time" required />
+
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function showBooking() {
+    document.getElementById("messagePopup").classList.add("hidden");
+    document.getElementById("bookingPopup").classList.remove("hidden");
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    alert("تم إرسال الحجز بنجاح! سنتواصل معك قريباً.");
+    // إغلاق النموذج بعد الإرسال
+    document.getElementById("overlay").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
